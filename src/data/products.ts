@@ -142,3 +142,11 @@ export function getFeaturedProducts(): Product[] {
 export function getProductBySlug(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);
 }
+
+/** Same-category products first, then others, excluding the given product. */
+export function getRelatedProducts(product: Product, limit = 3): Product[] {
+  const others = products.filter((p) => p.id !== product.id);
+  const sameCategory = others.filter((p) => p.category === product.category);
+  const rest = others.filter((p) => p.category !== product.category);
+  return [...sameCategory, ...rest].slice(0, limit);
+}

@@ -38,7 +38,7 @@ export function WhyChooseUs() {
           align="center"
         />
         <ul className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          {reasons.map(({ icon: Icon, title, text }, i) => (
+          {reasons.map(({ icon: Icon, title, text }) => (
             <li key={title}>
               <Reveal className="flex flex-col items-center gap-4 text-center">
                 <span className="border-gold/50 text-brown grid size-16 place-items-center rounded-full border">

@@ -54,7 +54,7 @@ export function Heritage() {
           </div>
 
           <dl className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
-            {delicacies.map((item, i) => (
+            {delicacies.map((item) => (
               <Reveal key={item.name}>
                 <div className="border-cream/15 flex flex-col gap-3 border-t pt-6">
                   <dt className="text-gold font-serif text-3xl font-semibold">{item.name}</dt>

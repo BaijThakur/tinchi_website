@@ -26,7 +26,7 @@ export function BestSellers() {
         </div>
 
         <ul className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-          {products.map((product, i) => (
+          {products.map((product) => (
             <li key={product.id}>
               <Reveal className="h-full">
                 <ProductCard product={product} />

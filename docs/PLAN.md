@@ -6,8 +6,8 @@
 | ----- | --------------------------------------------------------------------------------------------------------- | ------ |
 | 1     | Project setup, design system, brand/business config, product model + sample data, **homepage**            | Done   |
 | 2     | Products page (category filters) and product detail page                                                  | Done   |
-| 3     | Cart (weights, quantities, subtotal, localStorage) and WhatsApp order message                             | Next   |
-| 4     | Our Story, Gift Boxes and Contact pages (enquiry + bulk-order form with validation)                       |        |
+| 3     | Cart (weights, quantities, subtotal, localStorage) and WhatsApp order message                             | Done   |
+| 4     | Our Story, Gift Boxes and Contact pages (enquiry + bulk-order form with validation)                       | Next   |
 | 5     | Policy pages, SEO (sitemap, robots, JSON-LD for products and business), 404                               |        |
 | 6     | Automated tests (unit: cart maths + WhatsApp message; e2e: navigation, filters, cart), accessibility pass |        |
 | 7     | Vercel deployment, environment variables, custom domain                                                   |        |

@@ -1,4 +1,6 @@
 import { business } from "@/config/business";
+import { type CartLine, getSubtotal } from "@/lib/cart";
+import { formatPrice } from "@/lib/format";
 
 /** Builds a standard WhatsApp click-to-chat URL (https://wa.me/<number>?text=...). */
 export function buildWhatsAppUrl(message?: string, number: string | null = business.whatsappNumber): string {
@@ -10,6 +12,39 @@ export function buildWhatsAppUrl(message?: string, number: string | null = busin
 export function buildProductEnquiryMessage(productName: string, brandName: string, weight?: string): string {
   const item = weight ? `${productName} (${weight})` : productName;
   return `Hello ${brandName}, I'd like to enquire about ${item}.`;
+}
+
+export type OrderCustomer = {
+  name: string;
+  address: string;
+  instructions?: string;
+};
+
+/** WhatsApp message listing every cart line, the subtotal and the customer's delivery details. */
+export function buildOrderMessage(
+  brandName: string,
+  lines: CartLine[],
+  customer: OrderCustomer,
+  options: { samplePrices?: boolean } = {},
+): string {
+  const items = lines.map(
+    (line, i) =>
+      `${i + 1}. ${line.product.name} (${line.weight}) × ${line.quantity} = ${formatPrice(line.lineTotal)}`,
+  );
+  const instructions = customer.instructions?.trim();
+  return [
+    `Hello ${brandName}, I'd like to place an order.`,
+    "",
+    "*Order*",
+    ...items,
+    "",
+    `*Subtotal:* ${formatPrice(getSubtotal(lines))}${options.samplePrices ? " (website prices are indicative)" : ""}`,
+    "Delivery charges, if any, to be confirmed.",
+    "",
+    `*Name:* ${customer.name.trim()}`,
+    `*Delivery address:* ${customer.address.trim()}`,
+    ...(instructions ? [`*Special instructions:* ${instructions}`] : []),
+  ].join("\n");
 }
 
 export function buildGeneralEnquiryMessage(brandName: string): string {

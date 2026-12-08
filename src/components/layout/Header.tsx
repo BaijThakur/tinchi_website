@@ -23,6 +23,13 @@ export function Header() {
   }, []);
 
   useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const onChange = (e: MediaQueryListEvent) => e.matches && setOpen(false);
+    desktop.addEventListener("change", onChange);
+    return () => desktop.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);

@@ -1,3 +1,5 @@
+import { policies } from "@/data/policies";
+
 export type NavItem = { label: string; href: string };
 
 export const mainNav: NavItem[] = [
@@ -8,10 +10,4 @@ export const mainNav: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-export const policyNav: NavItem[] = [
-  { label: "Privacy Policy", href: "/policies/privacy" },
-  { label: "Terms & Conditions", href: "/policies/terms" },
-  { label: "Shipping & Delivery", href: "/policies/shipping" },
-  { label: "Cancellation & Refunds", href: "/policies/refunds" },
-  { label: "Grievance Redressal", href: "/policies/grievance" },
-];
+export const policyNav: NavItem[] = policies.map((p) => ({ label: p.navLabel, href: `/policies/${p.slug}` }));

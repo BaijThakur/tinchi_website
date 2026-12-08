@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { brand } from "@/config/brand";
 import { products } from "@/data/products";
+import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/common/Container";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { ProductCatalogue } from "@/components/products/ProductCatalogue";
@@ -9,12 +10,7 @@ import { ProductCatalogueFromUrl } from "@/components/products/ProductCatalogueF
 
 const description = `Traditional sweets, ladoos, millet snacks and gift boxes from ${brand.name}, inspired by the food heritage of Bihar.`;
 
-export const metadata: Metadata = {
-  title: "Our Products",
-  description,
-  alternates: { canonical: "/products" },
-  openGraph: { title: `Our Products | ${brand.name}`, description },
-};
+export const metadata: Metadata = pageMetadata({ title: "Our Products", description, path: "/products" });
 
 export default function ProductsPage() {
   return (

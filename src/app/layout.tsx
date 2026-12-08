@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import { brand } from "@/config/brand";
 import { business } from "@/config/business";
+import { baseOpenGraph } from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
@@ -26,11 +27,8 @@ export const metadata: Metadata = {
     template: `%s | ${brand.name}`,
   },
   description: brand.shortDescription,
-  openGraph: {
-    type: "website",
-    siteName: brand.fullName,
-    locale: "en_IN",
-  },
+  openGraph: baseOpenGraph,
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

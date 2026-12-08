@@ -4,15 +4,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, ImageOff } from "lucide-react";
 import type { Product } from "@/types/product";
-import { brand } from "@/config/brand";
 import { business } from "@/config/business";
 import { getCategoryLabel } from "@/data/categories";
 import { getProductBySlug, getRelatedProducts, products } from "@/data/products";
 import { availabilityLabel } from "@/lib/product";
+import { breadcrumbJsonLd, pageMetadata, productJsonLd } from "@/lib/seo";
 import { Container } from "@/components/common/Container";
 import { SampleBadge } from "@/components/common/SampleBadge";
 import { ProductCard } from "@/components/products/ProductCard";
 import { ProductOrderPanel } from "@/components/products/ProductOrderPanel";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -23,16 +24,12 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   const product = getProductBySlug(slug);
   if (!product) return {};
   const image = product.images[0];
-  return {
+  return pageMetadata({
     title: product.name,
     description: product.shortDescription,
-    alternates: { canonical: `/products/${product.slug}` },
-    openGraph: {
-      title: `${product.name} | ${brand.name}`,
-      description: product.shortDescription,
-      images: image ? [{ url: image.src, alt: image.alt }] : undefined,
-    },
-  };
+    path: `/products/${product.slug}`,
+    image: image ? { url: image.src, alt: image.alt } : undefined,
+  });
 }
 
 function productDetails(product: Product) {
@@ -55,6 +52,14 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
   return (
     <>
+      <JsonLd data={productJsonLd(product)} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Products", path: "/products" },
+          { name: product.name, path: `/products/${product.slug}` },
+        ])}
+      />
       <Container className="pt-8">
         <nav aria-label="Breadcrumb">
           <ol className="text-ink-muted flex flex-wrap items-center gap-1.5 text-sm">

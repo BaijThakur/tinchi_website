@@ -4,6 +4,7 @@ import { AtSign, Mail, MapPin, Phone } from "lucide-react";
 import { brand } from "@/config/brand";
 import { business, socialLinks } from "@/config/business";
 import { buildGeneralEnquiryMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
+import { pageMetadata } from "@/lib/seo";
 import { ButtonLink } from "@/components/common/ButtonLink";
 import { Container } from "@/components/common/Container";
 import { PageHeader } from "@/components/common/PageHeader";
@@ -12,12 +13,7 @@ import { EnquiryForm } from "@/components/forms/EnquiryForm";
 
 const description = `Contact ${brand.name} on WhatsApp, phone or email for orders, questions and bulk gifting enquiries.`;
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description,
-  alternates: { canonical: "/contact" },
-  openGraph: { title: `Contact | ${brand.name}`, description },
-};
+export const metadata: Metadata = pageMetadata({ title: "Contact", description, path: "/contact" });
 
 function ContactItem({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
   return (

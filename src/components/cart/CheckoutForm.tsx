@@ -18,7 +18,7 @@ export function validateCustomer(customer: OrderCustomer): Errors {
   const address = customer.address.trim();
   if (name.length < 2) errors.name = "Please enter your name.";
   else if (name.length > limits.name) errors.name = `Please keep your name under ${limits.name} characters.`;
-  if (address.length < 10 || !/(^|\D)\d{3} ?\d{3}(\D|$)/.test(address))
+  if (address.length < 10 || !/(^|\D)\d{3}\s?\d{3}(\D|$)/.test(address))
     errors.address = "Please enter your full delivery address, including the 6-digit pincode.";
   else if (address.length > limits.address)
     errors.address = `Please keep the address under ${limits.address} characters.`;

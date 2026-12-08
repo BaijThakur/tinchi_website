@@ -62,6 +62,8 @@ export function EnquiryForm({ defaultType = "general", fixedType = false }: Prop
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     const found = validateEnquiry(enquiry, localDateString());
+    const dateInput = formRef.current?.querySelector<HTMLInputElement>('[name="date"]');
+    if (dateInput?.validity.badInput) found.date = "Please choose a valid date.";
     setErrors(found);
     const firstInvalid = (Object.keys(found) as (keyof Enquiry)[]).find((k) => found[k]);
     if (firstInvalid) {

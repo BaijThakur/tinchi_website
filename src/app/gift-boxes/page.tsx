@@ -4,6 +4,7 @@ import { Check } from "lucide-react";
 import { brand } from "@/config/brand";
 import { giftCollections } from "@/data/gifting";
 import { getProductBySlug, products } from "@/data/products";
+import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/common/Container";
 import { PageHeader } from "@/components/common/PageHeader";
 import { Reveal } from "@/components/common/Reveal";
@@ -14,18 +15,12 @@ import { ProductCard } from "@/components/products/ProductCard";
 
 const description = `Festive gift boxes of traditional sweets from ${brand.name} for Diwali, Chhath Puja, Makar Sankranti and family celebrations, plus custom bulk gifting.`;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Gift Boxes",
   description,
-  alternates: { canonical: "/gift-boxes" },
-  openGraph: {
-    title: `Gift Boxes | ${brand.name}`,
-    description,
-    images: [
-      { url: "/images/products/festive-gift-box.webp", alt: "Festive gift box of traditional sweets" },
-    ],
-  },
-};
+  path: "/gift-boxes",
+  image: { url: "/images/products/festive-gift-box.webp", alt: "Festive gift box of traditional sweets" },
+});
 
 const bulkPoints = [
   "Weddings, pujas, housewarmings and family functions",

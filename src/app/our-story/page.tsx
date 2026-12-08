@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowRight, HeartHandshake, Package, ScrollText, Wheat } from "lucide-react";
 import { brand } from "@/config/brand";
 import { buildGeneralEnquiryMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
+import { pageMetadata } from "@/lib/seo";
 import { ButtonLink } from "@/components/common/ButtonLink";
 import { Container } from "@/components/common/Container";
 import { PageHeader } from "@/components/common/PageHeader";
@@ -13,12 +14,7 @@ import { Heritage } from "@/components/home/Heritage";
 
 const description = `How ${brand.name} began: family kitchens, the food heritage of Bihar and a commitment to traditional recipes made with care.`;
 
-export const metadata: Metadata = {
-  title: "Our Story",
-  description,
-  alternates: { canonical: "/our-story" },
-  openGraph: { title: `Our Story | ${brand.name}`, description },
-};
+export const metadata: Metadata = pageMetadata({ title: "Our Story", description, path: "/our-story" });
 
 const whyRecipesMatter = [
   {

@@ -8,8 +8,8 @@
 | 2     | Products page (category filters) and product detail page                                                  | Done   |
 | 3     | Cart (weights, quantities, subtotal, localStorage) and WhatsApp order message                             | Done   |
 | 4     | Our Story, Gift Boxes and Contact pages (enquiry + bulk-order form with validation)                       | Done   |
-| 5     | Policy pages, SEO (sitemap, robots, JSON-LD for products and business), 404                               | Next   |
-| 6     | Automated tests (unit: cart maths + WhatsApp message; e2e: navigation, filters, cart), accessibility pass |        |
+| 5     | Policy pages, SEO (sitemap, robots, JSON-LD for products and business), 404                               | Done   |
+| 6     | Automated tests (unit: cart maths + WhatsApp message; e2e: navigation, filters, cart), accessibility pass | Next   |
 | 7     | Vercel deployment, environment variables, custom domain                                                   |        |
 
 ## Architecture
@@ -22,11 +22,12 @@ src/
     home/              homepage sections
     products/          ProductCard, catalogue, filters, order panel
     forms/             FormField, EnquiryForm (general + bulk, sent via WhatsApp)
-    cart/              (stage 3)
+    cart/              CartView, CheckoutForm, QuantityStepper, CartLink
+    seo/               JsonLd
     common/            Container, ButtonLink, SectionHeading, Logo, Reveal, badges
   config/              brand.ts, business.ts, navigation.ts — single source of truth
-  data/                products.ts, categories.ts, testimonials.ts
-  lib/                 whatsapp.ts, format.ts (cart.ts in stage 3)
+  data/                products.ts, categories.ts, gifting.ts, policies.ts, testimonials.ts
+  lib/                 whatsapp.ts, cart.ts, enquiry.ts, seo.ts (metadata + JSON-LD), format.ts
   types/               product.ts
 ```
 

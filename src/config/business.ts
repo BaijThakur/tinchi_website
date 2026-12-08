@@ -15,6 +15,10 @@ export const business = {
   fssaiLicenseNumber: null as string | null,
   legalEntityName: null as string | null,
   grievanceOfficer: null as string | null,
+  /** Date the policy pages were last reviewed, e.g. "1 January 2027". */
+  policiesLastUpdated: null as string | null,
+  /** Set to true once the policy pages have been reviewed by the business (and ideally a legal adviser). */
+  policiesReviewed: false,
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   currency: "INR",
   /** Shown when prices in data/products.ts are still samples. */

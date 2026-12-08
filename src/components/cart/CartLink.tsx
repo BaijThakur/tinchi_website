@@ -5,12 +5,13 @@ import { ShoppingBag } from "lucide-react";
 import { getItemCount } from "@/lib/cart";
 import { useCartItems } from "@/lib/cart-store";
 
-export function CartLink() {
+export function CartLink({ onClick }: { onClick?: () => void }) {
   const items = useCartItems();
   const count = items ? getItemCount(items) : 0;
   return (
     <Link
       href="/cart"
+      onClick={onClick}
       aria-label={count ? `Cart, ${count} ${count === 1 ? "item" : "items"}` : "Cart"}
       className="text-brown hover:bg-brown/5 relative grid size-11 place-items-center rounded-full transition-colors"
     >

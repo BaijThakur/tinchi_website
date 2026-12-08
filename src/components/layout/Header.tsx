@@ -89,7 +89,7 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-1 sm:gap-2">
-            <CartLink />
+            <CartLink onClick={() => setOpen(false)} />
             <a
               href={whatsappUrl}
               target="_blank"

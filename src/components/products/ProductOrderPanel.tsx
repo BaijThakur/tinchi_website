@@ -1,17 +1,29 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
+import { Check, ShoppingBag } from "lucide-react";
 import type { Product } from "@/types/product";
 import { brand } from "@/config/brand";
 import { business } from "@/config/business";
 import { formatPrice } from "@/lib/format";
 import { buildProductEnquiryMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
+import { cartActions } from "@/lib/cart-store";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
+import { QuantityStepper } from "@/components/cart/QuantityStepper";
 
 export function ProductOrderPanel({ product }: { product: Product }) {
   const [weight, setWeight] = useState(product.availableWeights[0]);
   const price = weight ? product.priceByWeight[weight] : undefined;
+  const [quantity, setQuantity] = useState(1);
+  const [added, setAdded] = useState<string | null>(null);
   const unavailable = product.availability === "out-of-stock";
+
+  const addToCart = () => {
+    if (!weight) return;
+    cartActions.add(product.slug, weight, quantity);
+    setAdded(`${quantity} × ${product.name} (${weight}) added to your cart.`);
+  };
 
   return (
     <div className="flex flex-col gap-6">
@@ -51,14 +63,44 @@ export function ProductOrderPanel({ product }: { product: Product }) {
         </p>
       )}
 
+      {!unavailable && weight && (
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <QuantityStepper label={`Quantity of ${product.name}`} value={quantity} onChange={setQuantity} />
+          <button
+            type="button"
+            onClick={addToCart}
+            className="bg-brown text-cream hover:bg-brown-dark inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium tracking-wide transition-colors"
+          >
+            <ShoppingBag className="size-4" aria-hidden />
+            Add to cart
+          </button>
+        </div>
+      )}
+
+      <p aria-live="polite" className="text-leaf -mt-2 text-sm empty:hidden">
+        {added && (
+          <>
+            <Check className="mr-1.5 inline size-4" aria-hidden />
+            {added}{" "}
+            <Link href="/cart" className="text-brown font-medium underline underline-offset-4">
+              View cart
+            </Link>
+          </>
+        )}
+      </p>
+
       <a
         href={buildWhatsAppUrl(buildProductEnquiryMessage(product.name, brand.name, weight))}
         target="_blank"
         rel="noopener noreferrer"
-        className="bg-brown text-cream hover:bg-brown-dark inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium tracking-wide transition-colors sm:self-start"
+        className={`inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-wide transition-colors sm:self-start ${
+          unavailable
+            ? "bg-brown text-cream hover:bg-brown-dark"
+            : "border-brown/30 text-brown hover:border-brown border"
+        }`}
       >
-        <WhatsAppIcon className="size-5" />
-        {unavailable ? "Ask about availability" : "Order on WhatsApp"}
+        <WhatsAppIcon className="size-4" />
+        {unavailable ? "Ask about availability" : "Ask a question on WhatsApp"}
       </a>
     </div>
   );

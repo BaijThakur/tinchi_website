@@ -9,6 +9,7 @@ import { buildGeneralEnquiryMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
 import { Container } from "@/components/common/Container";
 import { Logo } from "@/components/common/Logo";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
+import { CartLink } from "@/components/cart/CartLink";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -87,7 +88,8 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
+            <CartLink onClick={() => setOpen(false)} />
             <a
               href={whatsappUrl}
               target="_blank"

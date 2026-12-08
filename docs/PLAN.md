@@ -7,8 +7,8 @@
 | 1     | Project setup, design system, brand/business config, product model + sample data, **homepage**            | Done   |
 | 2     | Products page (category filters) and product detail page                                                  | Done   |
 | 3     | Cart (weights, quantities, subtotal, localStorage) and WhatsApp order message                             | Done   |
-| 4     | Our Story, Gift Boxes and Contact pages (enquiry + bulk-order form with validation)                       | Next   |
-| 5     | Policy pages, SEO (sitemap, robots, JSON-LD for products and business), 404                               |        |
+| 4     | Our Story, Gift Boxes and Contact pages (enquiry + bulk-order form with validation)                       | Done   |
+| 5     | Policy pages, SEO (sitemap, robots, JSON-LD for products and business), 404                               | Next   |
 | 6     | Automated tests (unit: cart maths + WhatsApp message; e2e: navigation, filters, cart), accessibility pass |        |
 | 7     | Vercel deployment, environment variables, custom domain                                                   |        |
 
@@ -20,7 +20,8 @@ src/
   components/
     layout/            Header, Footer
     home/              homepage sections
-    products/          ProductCard (+ catalogue/detail components later)
+    products/          ProductCard, catalogue, filters, order panel
+    forms/             FormField, EnquiryForm (general + bulk, sent via WhatsApp)
     cart/              (stage 3)
     common/            Container, ButtonLink, SectionHeading, Logo, Reveal, badges
   config/              brand.ts, business.ts, navigation.ts — single source of truth

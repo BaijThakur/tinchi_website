@@ -8,6 +8,10 @@ export const categories: { id: ProductCategory; label: string }[] = [
   { id: "gift-hampers", label: "Gift Hampers" },
 ];
 
+export function isProductCategory(value: string | null | undefined): value is ProductCategory {
+  return categories.some((c) => c.id === value);
+}
+
 export function getCategoryLabel(id: ProductCategory): string {
   return categories.find((c) => c.id === id)?.label ?? id;
 }

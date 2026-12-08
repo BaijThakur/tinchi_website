@@ -6,16 +6,10 @@ import { brand } from "@/config/brand";
 import { business } from "@/config/business";
 import { getCategoryLabel } from "@/data/categories";
 import { formatPrice, getStartingPrice } from "@/lib/format";
+import { availabilityLabel } from "@/lib/product";
 import { buildProductEnquiryMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
 import { SampleBadge } from "@/components/common/SampleBadge";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
-
-const availabilityLabel: Record<Product["availability"], string> = {
-  "in-stock": "Available",
-  "made-to-order": "Made to order",
-  seasonal: "Seasonal",
-  "out-of-stock": "Currently unavailable",
-};
 
 export function ProductCard({ product }: { product: Product }) {
   const image = product.images[0];

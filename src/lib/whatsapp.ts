@@ -7,8 +7,9 @@ export function buildWhatsAppUrl(message?: string, number: string | null = busin
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 
-export function buildProductEnquiryMessage(productName: string, brandName: string): string {
-  return `Hello ${brandName}, I'd like to enquire about ${productName}.`;
+export function buildProductEnquiryMessage(productName: string, brandName: string, weight?: string): string {
+  const item = weight ? `${productName} (${weight})` : productName;
+  return `Hello ${brandName}, I'd like to enquire about ${item}.`;
 }
 
 export function buildGeneralEnquiryMessage(brandName: string): string {

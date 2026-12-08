@@ -3,7 +3,10 @@
  * Change values here to rebrand the entire site.
  */
 export const brand = {
-  name: "AVODHRA",
+  name: "Tinchi",
+  /** Shown beside the name in the logo and in the full brand name. */
+  descriptor: "Healthy Bites",
+  fullName: "Tinchi – Healthy Bites",
   tagline: "The Goodness of Our Roots",
   shortDescription:
     "Traditional Indian sweets and snacks, thoughtfully prepared with authentic recipes and quality ingredients.",

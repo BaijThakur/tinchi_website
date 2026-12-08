@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   description: brand.shortDescription,
   openGraph: {
     type: "website",
-    siteName: brand.name,
+    siteName: brand.fullName,
     locale: "en_IN",
   },
 };

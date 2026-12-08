@@ -47,7 +47,7 @@ src/
 
 ## Content needed from the business
 
-- Final brand name and logo (currently "AVODHRA" with a letter monogram).
+- Final brand name and logo (currently "Tinchi – Healthy Bites" with a letter monogram).
 - WhatsApp number, phone, email, Instagram handle, business address / service area.
 - FSSAI registration or licence number, legal entity name, grievance officer details.
 - Real product photographs (current images are AI-generated samples).

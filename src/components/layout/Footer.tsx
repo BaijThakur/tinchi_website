@@ -102,7 +102,7 @@ export function Footer() {
 
       <div className="border-cream/10 border-t">
         <Container className="text-cream/60 flex flex-col gap-2 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
-          <p>© {business.legalEntityName ?? brand.name}. All rights reserved.</p>
+          <p>© {business.legalEntityName ?? brand.fullName}. All rights reserved.</p>
           <p>FSSAI Lic. No.: {business.fssaiLicenseNumber ?? <span className="italic">to be added</span>}</p>
         </Container>
       </div>

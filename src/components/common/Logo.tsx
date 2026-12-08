@@ -20,7 +20,12 @@ export function Logo({ tone = "dark" }: { tone?: "dark" | "light" }) {
           {brand.name.charAt(0)}
         </span>
       )}
-      <span className="font-serif text-2xl font-semibold tracking-[0.12em]">{brand.name}</span>
+      <span className="flex flex-col leading-none">
+        <span className="font-serif text-2xl font-semibold tracking-[0.08em]">{brand.name}</span>
+        <span className="text-gold mt-1 text-[0.65rem] font-medium tracking-[0.24em] uppercase">
+          {brand.descriptor}
+        </span>
+      </span>
     </Link>
   );
 }

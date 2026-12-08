@@ -1,5 +1,6 @@
 import { business } from "@/config/business";
 import { type CartLine, getSubtotal } from "@/lib/cart";
+import { type Enquiry, formatEnquiryDate } from "@/lib/enquiry";
 import { formatPrice } from "@/lib/format";
 
 /** Builds a standard WhatsApp click-to-chat URL (https://wa.me/<number>?text=...). */
@@ -49,4 +50,25 @@ export function buildOrderMessage(
 
 export function buildGeneralEnquiryMessage(brandName: string): string {
   return `Hello ${brandName}, I'd like to place an order enquiry.`;
+}
+
+/** WhatsApp message for a general or bulk-order enquiry; empty optional fields are left out. */
+export function buildEnquiryMessage(brandName: string, enquiry: Enquiry): string {
+  const field = (label: string, value: string) => (value.trim() ? [`*${label}:* ${value.trim()}`] : []);
+  const bulk = enquiry.type === "bulk";
+  return [
+    `Hello ${brandName}, I have a ${bulk ? "bulk order enquiry" : "question"}.`,
+    "",
+    ...field("Name", enquiry.name),
+    ...field("Phone", enquiry.phone),
+    ...field("City", enquiry.city),
+    ...(bulk
+      ? [
+          ...field("Occasion", enquiry.occasion),
+          ...field("Approx. quantity", enquiry.quantity),
+          ...field("Needed by", enquiry.date ? formatEnquiryDate(enquiry.date) : ""),
+        ]
+      : []),
+    ...field(bulk ? "Details" : "Message", enquiry.message),
+  ].join("\n");
 }

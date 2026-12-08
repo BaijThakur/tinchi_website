@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { brand } from "@/config/brand";
 import { mainNav } from "@/config/navigation";
@@ -13,6 +13,8 @@ import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const whatsappUrl = buildWhatsAppUrl(buildGeneralEnquiryMessage(brand.name));
 
   useEffect(() => {
@@ -31,7 +33,25 @@ export function Header() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return setOpen(false);
+      if (!open || e.key !== "Tab") return;
+      // Keep focus within the header and open menu, since the menu covers the page.
+      const focusable = [headerRef.current, menuRef.current]
+        .flatMap((el) => Array.from(el?.querySelectorAll<HTMLElement>("a[href], button") ?? []))
+        .filter((el) => el.getClientRects().length > 0);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+      const outside = !active || !focusable.includes(active);
+      if (e.shiftKey && (active === first || outside)) {
+        e.preventDefault();
+        last?.focus();
+      } else if (!e.shiftKey && (active === last || outside)) {
+        e.preventDefault();
+        first?.focus();
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
@@ -42,6 +62,7 @@ export function Header() {
   return (
     <>
       <header
+        ref={headerRef}
         className={`sticky top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
           scrolled || open
             ? "bg-cream-light/95 shadow-[0_1px_0_rgba(113,61,40,0.08)] backdrop-blur"
@@ -91,6 +112,7 @@ export function Header() {
       </header>
       <div
         id="mobile-menu"
+        ref={menuRef}
         hidden={!open}
         className="bg-cream-light fixed inset-x-0 top-18 bottom-0 z-40 overflow-y-auto lg:hidden"
       >

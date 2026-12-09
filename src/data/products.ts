@@ -38,8 +38,8 @@ export const products: Product[] = [
     category: "ladoos",
     images: [
       {
-        src: "/images/products/ragi-gond-laddu.webp",
-        alt: "Homemade ragi gond laddus on a glass plate surrounded by orchid petals",
+        src: "/images/products/ragi-gond-laddu-v2.webp",
+        alt: "Ragi gond laddus with nuts in a terracotta bowl",
       },
     ],
     availableWeights: ["250g", "500g"],

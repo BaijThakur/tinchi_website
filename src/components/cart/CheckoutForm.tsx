@@ -3,7 +3,7 @@
 import { type FormEvent, useRef, useState } from "react";
 import type { CartLine } from "@/lib/cart";
 import { brand } from "@/config/brand";
-import { business } from "@/config/business";
+import { cartActions } from "@/lib/cart-store";
 import { buildOrderMessage, buildWhatsAppUrl, type OrderCustomer } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 
@@ -33,7 +33,6 @@ const inputClass =
 export function CheckoutForm({ lines }: { lines: CartLine[] }) {
   const [customer, setCustomer] = useState<OrderCustomer>({ name: "", address: "", instructions: "" });
   const [errors, setErrors] = useState<Errors>({});
-  const [sent, setSent] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
   const set = (field: Field) => (e: { target: { value: string } }) => {
@@ -50,11 +49,9 @@ export function CheckoutForm({ lines }: { lines: CartLine[] }) {
       formRef.current?.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)?.focus();
       return;
     }
-    const message = buildOrderMessage(brand.name, lines, customer, {
-      samplePrices: business.usingSamplePrices,
-    });
+    const message = buildOrderMessage(brand.name, lines, customer);
     window.open(buildWhatsAppUrl(message), "_blank", "noopener,noreferrer");
-    setSent(true);
+    cartActions.clear();
   };
 
   const describedBy = (field: Field) => (errors[field] ? `${field}-error` : undefined);
@@ -134,10 +131,9 @@ export function CheckoutForm({ lines }: { lines: CartLine[] }) {
         <WhatsAppIcon className="size-5" />
         Send order on WhatsApp
       </button>
-      <p className="text-ink-muted text-xs leading-relaxed" aria-live="polite">
-        {sent
-          ? "WhatsApp opened in a new tab with your order. Send the message there to confirm — we'll reply with the final total."
-          : "This opens WhatsApp with your order filled in. Nothing is charged here; we confirm the final total and delivery on WhatsApp."}
+      <p className="text-ink-muted text-xs leading-relaxed">
+        Opening WhatsApp clears your cart. Review and send the order there; nothing is charged here. We&apos;ll
+        confirm the final total and delivery on WhatsApp.
       </p>
     </form>
   );

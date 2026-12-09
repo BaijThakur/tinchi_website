@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { ChevronRight, ImageOff } from "lucide-react";
 import type { Product } from "@/types/product";
@@ -42,7 +43,38 @@ function productDetails(product: Product) {
   ];
 }
 
-export default async function ProductPage({ params }: PageProps<"/products/[slug]">) {
+export default function ProductPage({ params }: PageProps<"/products/[slug]">) {
+  return (
+    <Suspense fallback={<ProductPageFallback />}>
+      <ProductPageContent params={params} />
+    </Suspense>
+  );
+}
+
+function ProductPageFallback() {
+  return (
+    <div aria-busy="true">
+      <Container className="pt-8">
+        <p role="status" className="text-ink-muted text-sm">
+          Loading product details…
+        </p>
+      </Container>
+      <Container className="grid gap-10 py-10 lg:grid-cols-2 lg:gap-16 lg:py-14">
+        <div aria-hidden className="bg-cream aspect-square animate-pulse rounded-[2rem]" />
+        <div aria-hidden className="flex flex-col gap-6 lg:py-4">
+          <div className="bg-cream h-4 w-24 animate-pulse rounded" />
+          <div className="bg-cream h-14 w-3/4 animate-pulse rounded" />
+          <div className="bg-cream h-6 w-full animate-pulse rounded" />
+          <div className="bg-cream h-24 w-full animate-pulse rounded" />
+        </div>
+      </Container>
+    </div>
+  );
+}
+
+async function ProductPageContent({
+  params,
+}: Pick<PageProps<"/products/[slug]">, "params">) {
   const { slug } = await params;
   const product = getProductBySlug(slug);
   if (!product) notFound();

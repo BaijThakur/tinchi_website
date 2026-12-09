@@ -26,7 +26,6 @@ export function buildOrderMessage(
   brandName: string,
   lines: CartLine[],
   customer: OrderCustomer,
-  options: { samplePrices?: boolean } = {},
 ): string {
   const items = lines.map(
     (line, i) =>
@@ -34,17 +33,23 @@ export function buildOrderMessage(
   );
   const instructions = customer.instructions?.trim();
   return [
-    `Hello ${brandName}, I'd like to place an order.`,
+    `Hello ${brandName} 👋,`,
     "",
-    "*Order*",
+    "I'd like to place an order.",
+    "",
+    "🛒 *Order Details*",
     ...items,
     "",
-    `*Subtotal:* ${formatPrice(getSubtotal(lines))}${options.samplePrices ? " (website prices are indicative)" : ""}`,
-    "Delivery charges, if any, to be confirmed.",
+    `💰 *Subtotal:* ${formatPrice(getSubtotal(lines))}`,
     "",
-    `*Name:* ${customer.name.trim()}`,
-    `*Delivery address:* ${customer.address.trim()}`,
-    ...(instructions ? [`*Special instructions:* ${instructions}`] : []),
+    "👤 *Customer Details*",
+    `Name: ${customer.name.trim()}`,
+    `Delivery Address: ${customer.address.trim()}`,
+    ...(instructions ? [`Special Instructions: ${instructions}`] : []),
+    "",
+    "📦 *Note:* Delivery charges, if applicable, will be confirmed separately.",
+    "",
+    "Thank you!",
   ].join("\n");
 }
 

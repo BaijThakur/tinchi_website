@@ -8,7 +8,7 @@ export const business = {
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "918904714589",
   phone: "+918904714589" as string | null,
   email: null as string | null,
-  instagramHandle: null as string | null,
+  instagramHandle: "tinchi_snacks" as string | null,
   address: null as string | null,
   city: "Bengaluru",
   serviceArea: null as string | null,

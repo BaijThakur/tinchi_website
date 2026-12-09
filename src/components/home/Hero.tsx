@@ -15,7 +15,7 @@ export function Hero() {
         <div className="order-2 flex flex-col gap-7 lg:order-1 lg:col-span-5">
           <p className="animate-fade-up text-gold-dark flex items-center gap-3 text-[11px] font-medium tracking-[0.22em] uppercase sm:text-xs sm:tracking-[0.3em]">
             <span aria-hidden className="bg-gold h-px w-8 sm:w-10" />
-            Homemade · Traditional · Bihar
+            Homemade · Traditional
           </p>
           <h1
             id="hero-heading"

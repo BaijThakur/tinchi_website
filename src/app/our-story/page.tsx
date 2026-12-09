@@ -10,7 +10,6 @@ import { Reveal } from "@/components/common/Reveal";
 import { SampleImage } from "@/components/common/SampleImage";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
-import { Heritage } from "@/components/home/Heritage";
 
 const description = `How ${brand.name} began: family kitchens, the food heritage of Bihar and a commitment to traditional recipes made with care.`;
 
@@ -103,8 +102,6 @@ export default function OurStoryPage() {
           </div>
         </Container>
       </section>
-
-      <Heritage />
 
       <section aria-labelledby="recipes-heading" className="bg-cream py-20 sm:py-28">
         <Container>

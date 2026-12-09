@@ -4,13 +4,46 @@ Website for a homemade Indian sweets and traditional snacks brand (working name 
 
 Built with Next.js (App Router), TypeScript, Tailwind CSS and Lucide icons. No database or payments in v1 — product data is static and orders are placed as WhatsApp enquiries.
 
-## Getting started
+## Launch the app locally
+
+### Prerequisites
+
+- Node.js and npm
+- A terminal opened in the project folder
+
+### Install and start
+
+On Windows PowerShell, run:
+
+```powershell
+npm.cmd ci
+npm.cmd run dev
+```
+
+On macOS or Linux, run:
 
 ```bash
-npm install
-cp .env.example .env.local   # set NEXT_PUBLIC_WHATSAPP_NUMBER
-npm run dev                  # http://localhost:3000
+npm ci
+npm run dev
 ```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser. Leave the terminal running while you use the app; press **Ctrl+C** in that terminal to stop the server.
+
+The WhatsApp contact number is optional for local development. To configure it, copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_WHATSAPP_NUMBER` to the number in international format using digits only. On Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+Restart the development server after changing `.env.local`.
+
+### Troubleshooting
+
+- If PowerShell blocks `npm` because script execution is disabled, use `npm.cmd` as shown above.
+- If port 3000 is already in use, start the app on another port with `npm.cmd run dev -- --port 3001` on Windows, or `npm run dev -- --port 3001` on macOS/Linux. Then open `http://localhost:3001`.
+- If dependencies are missing or out of sync with the lockfile, run `npm.cmd ci` on Windows or `npm ci` on macOS/Linux.
+
+## Project scripts
 
 | Script                        | Purpose                                |
 | ----------------------------- | -------------------------------------- |

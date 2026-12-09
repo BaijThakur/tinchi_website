@@ -36,7 +36,12 @@ export const products: Product[] = [
     shortDescription: "A laddu made with ragi and gond.",
     description: "A laddu made with ragi and gond. Full description to be supplied by the business.",
     category: "ladoos",
-    images: [],
+    images: [
+      {
+        src: "/images/products/ragi-gond-laddu.webp",
+        alt: "Homemade ragi gond laddus on a glass plate surrounded by orchid petals",
+      },
+    ],
     availableWeights: ["250g", "500g"],
     priceByWeight: { "250g": 249, "500g": 479 },
     ingredients: null,

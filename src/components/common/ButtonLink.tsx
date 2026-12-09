@@ -4,10 +4,11 @@ import type { ComponentProps, ReactNode } from "react";
 type Variant = "primary" | "secondary" | "ghost" | "light";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-brown text-cream hover:bg-brown-dark",
-  secondary: "border border-brown/30 text-brown hover:border-brown hover:bg-brown/5",
+  primary:
+    "bg-brown text-cream shadow-md shadow-brown/20 hover:-translate-y-0.5 hover:bg-brown-dark hover:shadow-lg hover:shadow-brown/25",
+  secondary: "border border-brown/30 text-brown hover:-translate-y-0.5 hover:border-brown hover:bg-brown/5",
   ghost: "text-brown underline-offset-4 hover:underline px-0",
-  light: "bg-cream-light text-brown hover:bg-cream",
+  light: "bg-cream-light text-brown shadow-md shadow-black/10 hover:-translate-y-0.5 hover:bg-cream",
 };
 
 type Props = {
@@ -26,7 +27,7 @@ export function ButtonLink({
   className = "",
   ...rest
 }: Props) {
-  const classes = `inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-wide transition-colors duration-200 ${variants[variant]} ${className}`;
+  const classes = `inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-wide transition-all duration-300 ${variants[variant]} ${className}`;
 
   if (external) {
     return (

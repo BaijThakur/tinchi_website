@@ -48,6 +48,13 @@
     @apply outline-brown outline-2 outline-offset-2;
   }
 
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-brown/30 rounded-full;
+  }
+
   ::selection {
     @apply bg-gold/30;
   }

@@ -11,6 +11,14 @@ import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 export function Hero() {
   return (
     <section aria-labelledby="hero-heading" className="bg-cream-light relative overflow-hidden">
+      <div
+        aria-hidden
+        className="bg-gold/15 pointer-events-none absolute -top-24 -left-24 size-96 rounded-full blur-3xl"
+      />
+      <div
+        aria-hidden
+        className="bg-brown/10 pointer-events-none absolute -right-24 bottom-0 size-96 rounded-full blur-3xl"
+      />
       <Container className="grid items-center gap-10 pt-6 pb-16 lg:grid-cols-12 lg:gap-8 lg:pt-10 lg:pb-24">
         <div className="order-2 flex flex-col gap-7 lg:order-1 lg:col-span-5">
           <p className="animate-fade-up text-gold-dark flex items-center gap-3 text-[11px] font-medium tracking-[0.22em] uppercase sm:text-xs sm:tracking-[0.3em]">
@@ -43,7 +51,7 @@ export function Hero() {
         </div>
 
         <div className="order-1 lg:order-2 lg:col-span-7">
-          <div className="bg-cream relative aspect-[4/3] overflow-hidden rounded-[2rem] sm:aspect-[3/2] lg:aspect-[5/4] lg:rounded-[2.5rem]">
+          <div className="bg-cream ring-gold/30 shadow-brown/20 relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-2xl ring-1 sm:aspect-[3/2] lg:aspect-[5/4] lg:rounded-[2.5rem]">
             <Image
               src="/images/hero/hero.webp"
               alt="Thekua on a brass plate with sattu and til ladoos in a clay bowl, jaggery and a banana leaf on a wooden table"

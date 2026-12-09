@@ -5,8 +5,8 @@
  */
 export const business = {
   /** International format without "+" or spaces, e.g. "919876543210". */
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? null,
-  phone: null as string | null,
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "918904714589",
+  phone: "+918904714589" as string | null,
   email: null as string | null,
   instagramHandle: null as string | null,
   address: null as string | null,

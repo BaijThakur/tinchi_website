@@ -39,9 +39,9 @@ export function WhyChooseUs() {
         />
         <ul className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {reasons.map(({ icon: Icon, title, text }) => (
-            <li key={title}>
-              <Reveal className="flex flex-col items-center gap-4 text-center">
-                <span className="border-gold/50 text-brown grid size-16 place-items-center rounded-full border">
+            <li key={title} className="h-full">
+              <Reveal className="group bg-cream-light border-brown/10 hover:border-gold/60 hover:shadow-brown/10 flex h-full flex-col items-center gap-4 rounded-3xl border p-8 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+                <span className="border-gold/50 bg-cream text-brown group-hover:bg-brown group-hover:text-cream grid size-16 place-items-center rounded-full border transition-colors duration-300">
                   <Icon className="size-6" strokeWidth={1.5} aria-hidden />
                 </span>
                 <h3 className="text-brown text-2xl font-semibold">{title}</h3>

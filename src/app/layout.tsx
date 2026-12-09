@@ -5,6 +5,7 @@ import { business } from "@/config/business";
 import { baseOpenGraph } from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { FloatingWhatsApp } from "@/components/common/FloatingWhatsApp";
 import "./globals.css";
 
 const heading = Cormorant_Garamond({
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {children}
         </main>
         <Footer />
+        <FloatingWhatsApp />
       </body>
     </html>
   );

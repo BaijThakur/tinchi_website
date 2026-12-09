@@ -17,7 +17,7 @@ export function ProductCard({ product }: { product: Product }) {
   const href = `/products/${product.slug}`;
 
   return (
-    <article className="group flex h-full flex-col">
+    <article className="group bg-cream-light border-brown/10 hover:shadow-brown/10 flex h-full flex-col rounded-3xl border p-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
       <Link href={href} className="bg-cream relative block aspect-[4/5] overflow-hidden rounded-2xl">
         {image ? (
           <Image
@@ -38,7 +38,7 @@ export function ProductCard({ product }: { product: Product }) {
         )}
       </Link>
 
-      <div className="flex flex-1 flex-col gap-2 pt-5">
+      <div className="flex flex-1 flex-col gap-2 px-2 pt-5 pb-2">
         <p className="text-gold-dark text-[11px] font-medium tracking-[0.2em] uppercase">
           {getCategoryLabel(product.category)} · {availabilityLabel[product.availability]}
         </p>
